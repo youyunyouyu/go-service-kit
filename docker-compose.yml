@@ -1,0 +1,40 @@
+# go-service-kit docker-compose
+#
+# 用法：
+#   docker compose up -d      启动 app（默认 serve 模式）
+#   docker compose down       停止并清理
+#   docker compose logs -f    查看日志
+#
+# 切换 worker / consumer / migrate：
+#   docker compose up -d --scale app=0          先停掉
+#   docker compose run --rm app worker          单次执行 worker
+#   docker compose run --rm app consumer       单次执行 consumer
+#   docker compose run --rm app migrate        执行 migrate
+#
+# 配置：
+#   默认 ./configs/config.yaml 挂载到 /app/configs/config.yaml（ro）
+#   DB / Redis 默认 disabled，不需要额外容器
+
+services:
+  app:
+    image: go-service-kit:latest
+    container_name: go-service-kit
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["serve"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./configs/config.yaml:/app/configs/config.yaml:ro
+    environment:
+      - APP_ENV=dev
+      - LOG_MODE=dev
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/go-service-kit", "version"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

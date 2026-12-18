@@ -1,0 +1,48 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+go-service-kit
+go-service-kit-linux
+go-service-kit-windows
+_linux
+_windows
+_darwin
+
+# Build output
+/bin/
+/out/
+/dist/
+
+# Test binary
+*.test
+*.out
+coverage.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Env & config
+.env
+.env.local
+configs/config.yaml
+!configs/config.sample.yaml
+
+# Logs
+*.log
+
+# Vendor (managed manually if needed)
+/vendor/

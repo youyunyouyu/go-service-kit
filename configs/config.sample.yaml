@@ -1,0 +1,68 @@
+# go-service-kit 示例配置文件
+#
+# 环境变量覆盖规则：
+#   - 前缀 APP_，例如 APP_HTTP_ADDR=:9090 会覆盖 http.addr
+#   - 嵌套 key 用下划线，例如 APP_DATABASE_ENABLED=true 覆盖 database.enabled
+#
+# 未显式配置的字段使用代码内置默认值，参考 internal/config/config.go 中的 setDefaults。
+
+app:
+  name: go-service-kit
+  env: dev
+  version: dev
+
+http:
+  addr: ":8080"
+  read_timeout: "5s"
+  write_timeout: "10s"
+  idle_timeout: "60s"
+  shutdown_timeout: "10s"
+  # CORS 配置；默认允许所有，生产环境请收紧
+  cors_allow_origins:
+    - "*"
+  cors_allow_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+    - "OPTIONS"
+    - "PATCH"
+  cors_allow_headers:
+    - "Origin"
+    - "Content-Type"
+    - "Accept"
+    - "Authorization"
+    - "X-Request-ID"
+
+log:
+  # dev → Console 彩色输出；prod → JSON 结构化输出
+  mode: "dev"
+  # debug / info / warn / error / dpanic / panic / fatal
+  level: "info"
+
+# Phase 2: 数据库配置
+# 说明：默认 disabled，启用前请确保 MySQL 可达。
+database:
+  # 是否启用数据库连接。默认 false（向后兼容 Phase 1）。
+  enabled: false
+  # MySQL DSN，格式：user:pass@tcp(host:port)/dbname?params
+  # 启用时必填。
+  dsn: "root:root@tcp(127.0.0.1:3306)/go_service_kit?charset=utf8mb4&parseTime=True&loc=Local"
+  driver_name: "mysql"
+  # 连接池
+  max_open_conns: 100
+  max_idle_conns: 10
+  conn_max_lifetime: "1h"
+  conn_max_idle_time: "10m"
+  # 是否在启动时自动执行 GORM AutoMigrate。默认 false。
+  # 推荐使用 migrate up / migrate down 显式管理。
+  auto_migrate: false
+
+# Phase 2: Redis 配置
+# 说明：默认 disabled，启用前请确保 Redis 可达。
+redis:
+  # 是否启用 Redis 连接。默认 false（向后兼容 Phase 1）。
+  enabled: false
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0

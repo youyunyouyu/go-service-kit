@@ -1,0 +1,8 @@
+2026-12-15 18:19:36.873	[34mINFO[0m	command/serve.go:54	starting go-service-kit	{"app.name": "go-service-kit", "app.env": "dev", "app.version": "dev", "http.addr": ":18080", "database.enabled": false, "redis.enabled": false}
+2026-12-15 18:19:36.900	[34mINFO[0m	command/serve.go:76	database disabled, skipping
+2026-12-15 18:19:36.901	[34mINFO[0m	command/serve.go:98	redis disabled, skipping
+2026-12-15 18:19:36.901	[34mINFO[0m	command/serve.go:109	prometheus metrics endpoint enabled at /metrics
+2026-12-15 18:19:36.902	[34mINFO[0m	command/serve.go:133	business routes registered
+2026-12-15 18:19:36.903	[34mINFO[0m	command/serve.go:138	swagger docs enabled at /docs
+2026-12-15 18:19:36.903	[34mINFO[0m	http/server.go:87	http server starting	{"addr": ":18080"}
+2026-12-15 18:19:39.081	[34mINFO[0m	http/server.go:184	http access	{"request_id": "bc83035d-6cf8-4355-8b4c-e4486ba4d215", "method": "GET", "path": "/metrics", "query": "", "status": 200, "bytes": 8081, "latency": "1.3122ms", "ip": "127.0.0.1", "ua": "curl/8.7.1"}

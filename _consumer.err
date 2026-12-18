@@ -1,0 +1,9 @@
+2026-12-15 17:24:07.842	[34mINFO[0m	command/consumer.go:59	consumer starting	{"app.name": "go-service-kit", "app.env": "dev", "database.enabled": false, "redis.enabled": false}
+2026-12-15 17:24:07.870	[34mINFO[0m	command/consumer.go:79	database disabled, skipping
+2026-12-15 17:24:07.891	[34mINFO[0m	command/consumer.go:100	redis disabled, skipping
+2026-12-15 17:24:07.912	[34mINFO[0m	command/consumer.go:111	consumer source and handlers configured
+2026-12-15 17:24:07.933	[34mINFO[0m	command/consumer.go:119	demo messages pushed	{"count": 3}
+2026-12-15 17:24:07.933	[34mINFO[0m	consumer/consumer.go:52	consumer started	{"handlers": 1}
+2026-12-15 17:24:07.974	[34mINFO[0m	consumer/handler.go:23	message received	{"prefix": "demo", "body": "hello"}
+2026-12-15 17:24:07.975	[34mINFO[0m	consumer/handler.go:23	message received	{"prefix": "demo", "body": "world"}
+2026-12-15 17:24:07.975	[34mINFO[0m	consumer/handler.go:23	message received	{"prefix": "demo", "body": "from-channel-source"}

@@ -1,0 +1,67 @@
+# ============================================================================
+# go-service-kit GitLab CI
+#
+# stages: build → test → lint → vulncheck → cross-compile
+# runner: docker（golang:1.27）
+# artifacts: 交叉编译二进制（保留 1 周）
+# ============================================================================
+
+stages:
+  - build
+  - test
+  - lint
+  - vulncheck
+  - cross-compile
+
+variables:
+  GO_VERSION: "1.27"
+  GOLANGCI_LINT_VERSION: "v2.16.0"
+  GOVULNCHECK_VERSION: "v1.11.0"
+
+default:
+  image: golang:1.27
+  before_script:
+    - go version
+
+# ---- Build ----
+
+build:
+  stage: build
+  script:
+    - go build ./...
+
+# ---- Test ----
+
+test:
+  stage: test
+  script:
+    - go test ./... -count=1 -cover
+
+# ---- Lint ----
+
+lint:
+  stage: lint
+  script:
+    - go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$GOLANGCI_LINT_VERSION
+    - golangci-lint run
+
+# ---- Vulnerability Check ----
+
+vulncheck:
+  stage: vulncheck
+  script:
+    - go install golang.org/x/vuln/cmd/govulncheck@$GOVULNCHECK_VERSION
+    - govulncheck ./...
+
+# ---- Cross-compile ----
+
+cross-compile:
+  stage: cross-compile
+  script:
+    - mkdir -p bin
+    - CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o bin/go-service-kit-linux-amd64 ./cmd/service
+    - CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o bin/go-service-kit-windows-amd64.exe ./cmd/service
+  artifacts:
+    paths:
+      - bin/
+    expire_in: 1 week

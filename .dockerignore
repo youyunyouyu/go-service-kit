@@ -1,0 +1,29 @@
+# Git & IDE
+.git
+.trae
+.idea/
+.vscode/
+
+# Build artifacts
+_linux
+_*.err
+*.exe
+bin/
+dist/
+
+# Docs generated（构建时不需要）
+docs/
+
+# Config samples（compose 通过 volume 挂最新 config）
+configs/config.yaml
+configs/config-test.yaml
+configs/config.sample.yaml
+
+# Temp & test
+tmp/
+testdata/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

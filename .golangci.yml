@@ -1,0 +1,96 @@
+# go-service-kit golangci-lint 配置
+#
+# v2.x（v2.16.0+）支持 Go 1.27
+# 安装：go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+# 运行：golangci-lint run
+
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    # 默认已启用：errcheck, staticcheck, govet, unused, ineffassign
+    - prealloc
+    - gocritic
+    - revive
+
+  disable:
+    # --- 过度限制复杂度的 ---
+    - funlen
+    - cyclop
+    - nestif
+    - exhaustive
+
+    # --- 测试/遗留代码惯例 ---
+    - gosec            # 安全检查交给 govulncheck
+
+linters-settings:
+  revive:
+    rules:
+      - name: var-naming
+        disabled: true
+      - name: receiver-naming
+        disabled: true
+      - name: exported
+        disabled: true
+      - name: if-return
+        disabled: true
+      - name: error-return
+        disabled: true
+      # 注意：unused-parameter 在 v2.x 里规则名可能不同，
+      # 如果 lint 仍然报，可以在 issues.exclude 里排除
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 100
+  max-same-issues: 5
+
+  # --- 全部排除 Phase 1-5 遗留代码的 lint 噪音 ---
+  # 测试文件里忽略 error 是 Go 标准惯例
+  exclude:
+    # 测试文件忽略 errcheck（defer Body.Close() / channel receive / mock 创建 不检查 error）
+    - path: .*_test\.go
+      linters:
+        - errcheck
+
+    # 测试文件 nil Context 是惯例（DB disabled 时 GetInfo(nil)）
+    - path: .*_test\.go
+      linters:
+        - staticcheck
+      text: do not pass a nil Context
+
+    # 测试文件 unused parameter 惯例
+    - path: .*_test\.go
+      linters:
+        - revive
+      text: unused-parameter
+
+    # 测试文件 unused type alias
+    - path: .*_test\.go
+      linters:
+        - unused
+
+    # cobra RunE 签名 args 未使用（框架签名，不能改）
+    - path: internal/command/.*\.go
+      linters:
+        - revive
+      text: unused-parameter
+
+    # consumer/worker handler ctx 参数未使用（handler 签名，按惯例保留）
+    - path: internal/(consumer|worker)/handler\.go
+      linters:
+        - revive
+      text: unused-parameter
+
+    # migrate.go defer m.Close()（与 logger.Sync() 同理，close 忽略是惯例）
+    - path: internal/migrate/migrate\.go
+      linters:
+        - errcheck
+
+    # consumer/worker channel receive done（close 是正常退出，不检查）
+    - path: internal/(consumer|worker)_test\.go
+      linters:
+        - errcheck
+      text: Error return value is not checked
